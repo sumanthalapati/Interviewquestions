@@ -1,5 +1,7 @@
 # 🔷 TypeScript Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Model one API response with explicit states, then test how invalid runtime data is handled at the boundary. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **100+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

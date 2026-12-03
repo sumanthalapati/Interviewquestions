@@ -1,5 +1,7 @@
 # Distributed Systems Patterns - Interview Guide
 
+> **Training checkpoint · Operate:** Replay a message in a local exercise and show that the intended business effect occurs only once. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Distributed systems fail in partial, delayed, duplicated, and out-of-order ways. Every topic keeps the reference answer and its failure walkthrough together: **problem → unsafe flow → safe flow → surviving state → recovery → trade-off → exercise**.
 
 **Related guides:** [Backend Design Patterns](backend-design-patterns.md) covers patterns inside one application boundary. [Dependency Injection](dependency-injection.md) explains how implementations, resilience policies, and provider clients are composed.

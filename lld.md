@@ -1,5 +1,7 @@
 # 🏗️ Low Level Design (LLD) Interview Questions — Complete Guide
 
+> **Training checkpoint · Design:** Model one use case with an explicit invariant and demonstrate how competing state changes preserve it. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > **50+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

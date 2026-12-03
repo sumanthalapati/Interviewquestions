@@ -1,5 +1,7 @@
 # Real-Time & Collaborative Systems Design
 
+> **Training checkpoint · Design:** Trace an edit through disconnect and reconnect, and show how two clients converge on the same document. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Deep dive into real-time systems and collaborative editing. Covers Stock Exchange, Google Docs, Real-time Leaderboard, and related patterns.
 
 ---

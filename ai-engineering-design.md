@@ -1,5 +1,7 @@
 # AI Engineering & System Design
 
+> **Training checkpoint · Specialize:** Trace one AI feature from input to evaluation. Record its failure fallback and one quality metric. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Quick reference for designing AI/ML systems at scale. Covers LLMs, agents, RAG, evaluation, and deployment patterns.
 
 ---

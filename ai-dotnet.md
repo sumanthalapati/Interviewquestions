@@ -1,5 +1,7 @@
 # 🤖 AI in .NET Interview Questions — Complete Guide
 
+> **Training checkpoint · Specialize:** Build one .NET AI feature and show how it handles a timeout and an invalid response. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > **50+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

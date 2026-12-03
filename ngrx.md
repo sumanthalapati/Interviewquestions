@@ -1,5 +1,7 @@
 # 🏪 NgRx Interview Questions — Complete Guide
 
+> **Training checkpoint · Build:** Follow an action through its reducer, effect, and selector. Verify the view renders a failed request as well as a successful one. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Focused store questions and comparisons with definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

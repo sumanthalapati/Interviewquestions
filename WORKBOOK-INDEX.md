@@ -1,6 +1,12 @@
 # Engineering Practice Workbook Index
 
+> **Training checkpoint · Navigate:** Choose a workbook, answer one module closed-book, and save one piece of evidence before marking it complete. [Training path](TRAINING-ARCHITECTURE.md).
+
 This is the practice companion to the repository's reference guides. The reference files explain concepts deeply; the workbooks make you retrieve, calculate, implement, debug, failure-test, and defend those concepts without copying an answer.
+
+For a suggested study order and a practical checkpoint in SQL Server, ASP.NET Core, Angular, or system design, see the [topic-by-topic learning paths](START-HERE.md#topic-by-topic-learning-paths).
+
+For the stages that connect these workbooks to labs, architecture decisions, and capstone completion, see the [Training Architecture](TRAINING-ARCHITECTURE.md).
 
 ## Choose a Workbook
 

@@ -1,5 +1,7 @@
 # Dependency Injection - Frontend and Backend Complete Guide
 
+> **Training checkpoint · Build:** Replace a hard-wired dependency with an injected one, then prove you can swap the dependency in a test. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Dependency Injection (DI) gives an object its collaborators from the outside instead of letting it construct or locate them itself. Each topic keeps its Angular and ASP.NET Core examples, lifetime implications, practical walkthrough, trade-offs, and exercise in one place.
 
 **Related guides:** [Angular](angular.md) contains frontend component patterns. [Backend Design Patterns](backend-design-patterns.md) shows DI in application architecture. [Distributed Systems Patterns](distributed-systems-patterns.md) shows the resilience and messaging implementations commonly registered through DI.

@@ -1,5 +1,7 @@
 # Real-World System Design Case Studies
 
+> **Training checkpoint · Design:** Redesign one case study for a smaller workload and explain which component you can remove while keeping the required behavior. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Deep dives into how top tech companies solve engineering challenges at scale. Each case study covers the problem, architecture, trade-offs, and interview angles for FAANG preparation.
 
 ## Table of Contents

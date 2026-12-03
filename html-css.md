@@ -1,5 +1,7 @@
 # 🎨 HTML5, CSS3 & SASS Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Build a small form and verify its labels, keyboard navigation, and layout at a narrow viewport. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > A focused set of side-by-side explanations for HTML semantics, layout, sizing, specificity, the box model, and browser rendering.
 
 ---

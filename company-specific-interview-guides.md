@@ -1,5 +1,7 @@
 # Company-Specific Interview Guides
 
+> **Training checkpoint · Defend:** Use one guide to run a timed mock, then record the weakest answer and the practice task that would improve it. [Training path](TRAINING-ARCHITECTURE.md#capstone-completion-checklist).
+
 Comprehensive guide covering 15+ major tech companies with UNIQUE interview patterns, question types, and strategies. Zero repetition across companies.
 
 ---

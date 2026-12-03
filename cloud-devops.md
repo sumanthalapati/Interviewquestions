@@ -1,5 +1,7 @@
 # ☁️ Cloud + DevOps Interview Guide
 
+> **Training checkpoint · Operate:** Describe how a service starts, becomes ready, and rolls back. Verify one signal that distinguishes a bad release from a dependency outage. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Docker · Kubernetes · CI/CD · Deployment strategies · Observability · Feature flags
 > Every concept includes diagram + code + tradeoff analysis.
 

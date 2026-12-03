@@ -1,5 +1,7 @@
 # Security & Production Scenarios
 
+> **Training checkpoint · Operate:** Pick one security control and write an automated check that verifies an unauthorized request is safely denied. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 Complete guide on security design, production incident response, deployment strategies, and handling real-world failure scenarios.
 
 ---

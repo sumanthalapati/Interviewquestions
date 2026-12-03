@@ -1,5 +1,7 @@
 # Inference Engineering — From One Token to Production GPU Serving
 
+> **Training checkpoint · Specialize:** Benchmark one serving configuration and report time to first token, generation throughput, and the traffic assumptions. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 This guide explains how a trained model becomes a reliable, measurable, and economical production service. It follows the public topic surface of Fanout's [Inference Engineering course](https://fanout.sh/inference-eng) and [LLM inference engineer roadmap](https://fanout.sh/blog/llm-inference-engineer-roadmap), but all questions, explanations, examples, and exercises below are original.
 
 Inference engineering is not “make tokens per second as large as possible.” It is the work of meeting a defined quality, latency, throughput, reliability, security, and cost contract for a real workload. Every optimization in this guide begins with a bottleneck and ends with evidence.

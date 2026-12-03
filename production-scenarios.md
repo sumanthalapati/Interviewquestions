@@ -1,5 +1,7 @@
 # ⚙️ Real Production Scenarios — Engineering Field Manual
 
+> **Training checkpoint · Operate:** Choose a failure scenario and write down the first signal, the evidence that confirms the cause, and a recovery check. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > The questions that separate senior engineers from the rest.
 > Every scenario: Problem → Naive approach (why it fails) → Production-grade solution with .NET code.
 

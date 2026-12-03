@@ -1,5 +1,7 @@
 # 🟡 JavaScript Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Predict the output of a short synchronous and asynchronous example, then run it and explain the ordering. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **100+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

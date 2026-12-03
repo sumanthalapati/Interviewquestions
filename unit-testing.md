@@ -1,5 +1,7 @@
 # 🧪 Unit Testing Interview Questions — Complete Guide
 
+> **Training checkpoint · Build:** Write a focused test that fails on the before implementation and passes after the behavior is corrected. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **200+ questions** · xUnit · Moq · FluentAssertions · Integration Tests · TDD · AAA Pattern
 > Every question has ❌ bad example and ✅ good example with full C# code.
 

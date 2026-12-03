@@ -1,5 +1,7 @@
 # ASP.NET Core API Design & Architecture
 
+> **Training checkpoint · Build:** Build one paginated endpoint with structured errors and show how an existing client handles a compatible contract change. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 Complete guide to designing robust, maintainable APIs with .NET including REST, versioning, validation, security, and reliability patterns.
 
 ---

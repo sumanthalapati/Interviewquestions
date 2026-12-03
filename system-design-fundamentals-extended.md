@@ -1,5 +1,7 @@
 # System Design Fundamentals - Extended Guide
 
+> **Training checkpoint · Design:** Write a scale estimate with units and connect one estimate to a storage, networking, or consistency decision. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Comprehensive reference for fundamental concepts, calculations, and deep dives into core system design principles.
 
 ---

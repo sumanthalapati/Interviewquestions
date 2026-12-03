@@ -1,5 +1,7 @@
 # Systems & Software Engineering Practice Workbook
 
+> **Training checkpoint · Design:** Complete a design question closed-book and save the requirements, failure trace, and reasoning for a rejected option. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 This workbook connects the repository's algorithm, architecture, distributed-systems, security, cloud, operations, quality, and engineering-communication guides. It is designed for repeated closed-book practice: explain the invariant, inspect a weak design, produce a corrected design, test failure behavior, and name the evidence that proves it works.
 
 ## How to Use This Workbook
@@ -356,6 +358,47 @@ Retry-After: 2
 ### Build/debug task
 
 Design an export API with `202`, status, cancellation, idempotency, auth, pagination of results, webhook option, retention, quotas, and retry/failure states. Write consumer and provider contract tests.
+
+---
+
+### Interview drill: Revalidate an HTTP response with ETags
+
+**Question:** A product catalog client polls frequently. How can it check whether the catalog changed without downloading the same JSON repeatedly?
+
+**Answer:** Return an `ETag` with the response. The client sends that tag in `If-None-Match` on the next GET. If the selected representation matches, return `304 Not Modified`, and the client can reuse its stored body.
+
+**Before this concept:** Every poll gets a complete response, even when the catalog is unchanged.
+
+❌ **Wrong/before example:** An unchanged second poll transfers the JSON again.
+
+```http
+GET /catalog HTTP/1.1
+Host: shop.example
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 7
+
+["Pen"]
+```
+
+✅ **After/correct example:** First return `200 OK` with the same body, `ETag: "catalog-v7"`, and `Cache-Control: no-cache` to allow storage while requiring revalidation before reuse. Once the client has that response, an unchanged poll looks like this:
+
+```http
+GET /catalog HTTP/1.1
+Host: shop.example
+If-None-Match: "catalog-v7"
+
+HTTP/1.1 304 Not Modified
+ETag: "catalog-v7"
+Cache-Control: no-cache
+```
+
+**How it works now:** If the catalog changes, the server returns `200 OK` with a new tag and body. If the tag matches, a `304` has no body. Reuse the previously stored response for that representation. This reduces network transfer, but the request still reaches a server or cache that can validate it. If determining the tag requires rebuilding the entire JSON document, backend savings may be limited.
+
+**Production checks:** A strong tag must change when the representation changes. Account for variants such as locale and encoding, and apply the correct `Vary` and cache directives. Authorization still runs for protected resources. `If-None-Match` on this GET handles read revalidation. `If-Match` on an update serves a different purpose: rejecting a stale write. See [HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2).
+
+**Try it:** Implement a GET with a fixed catalog and a version for the selected representation. Record the status, tag, and body size for an unconditional GET, an unchanged conditional GET, and a conditional GET after changing the catalog. Expect `200 → 304 → 200` with no body in the middle response.
 
 ---
 

@@ -1,5 +1,7 @@
 # 🟢 Entry-Level Interview Questions — All Topics
 
+> **Training checkpoint · Foundations:** Answer one question aloud, write the smallest example you can, and explain a case where the answer changes. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Basics every junior-to-mid developer must know before an interview.
 > Each section covers the **"must-know" fundamentals** and **common gotchas**.
 

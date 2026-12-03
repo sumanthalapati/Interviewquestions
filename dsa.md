@@ -1,5 +1,7 @@
 # 🧩 DSA Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Solve one problem without the answer, state its invariant and complexity, and test an edge case. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **60+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

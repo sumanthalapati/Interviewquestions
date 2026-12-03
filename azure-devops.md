@@ -1,5 +1,7 @@
 # ☁️ Azure DevOps & CI/CD Interview Questions — Complete Guide
 
+> **Training checkpoint · Operate:** Sketch an artifact promotion pipeline and identify the health signal that would trigger rollback. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > A comprehensive reference covering Azure DevOps services, CI/CD pipelines, YAML deep dives, artifacts, security, testing, deployment strategies, Azure Boards, and GCP Cloud Storage integration.
 
 ---

@@ -1,5 +1,7 @@
 # ASP.NET Core Fundamentals Complete Guide
 
+> **Training checkpoint · Build:** Trace a request through middleware, dependency injection, and the endpoint. Verify where an error is handled. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 Comprehensive guide to ASP.NET Core essentials covering architecture, project types, middleware, controllers, and filtering.
 
 ---

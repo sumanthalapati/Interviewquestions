@@ -1,5 +1,7 @@
 # Guide Index
 
+> **Training checkpoint · Navigate:** Pick one guide for your current stage and pair it with a workbook exercise or lab that checks the same skill. [Training path](TRAINING-ARCHITECTURE.md).
+
 Use this page to choose the smallest guide that answers your question. Difficulty is relative: **Foundation** introduces the subject, **Applied** expects basic familiarity, and **Advanced** focuses on scale, trade-offs, or production failure.
 
 Start with [Start Here](START-HERE.md) if you want a complete study sequence.
@@ -8,6 +10,7 @@ Start with [Start Here](START-HERE.md) if you want a complete study sequence.
 
 | Guide | Level | Use it for |
 |---|---|---|
+| [Training Architecture and Software Architect Track](TRAINING-ARCHITECTURE.md) | Foundation → Advanced | Follow the prerequisites, workbooks, labs, and capstone checkpoints. Study a worked architecture decision and rehearse its trade-offs. |
 | [Engineering Practice Workbook Index](WORKBOOK-INDEX.md) | Foundation → Advanced | Choose a domain workbook, follow the mastery loop, and build an evidence portfolio |
 | [C#/.NET & Backend Workbook](dotnet-backend-workbook.md) | Foundation → Advanced | C#, runtime, OOP, LINQ, async, ASP.NET Core, APIs, EF Core, backend patterns, testing, and operations |
 | [SQL & Data Workbook](sql-data-workbook.md) | Foundation → Advanced | SQL Server querying, modeling, aggregation, pagination, plans, concurrency, recovery, and data access |

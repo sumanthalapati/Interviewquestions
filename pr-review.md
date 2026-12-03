@@ -1,5 +1,7 @@
 # 🔍 PR / Code Review Interview Questions — Complete Guide
 
+> **Training checkpoint · Defend:** Write a review comment that names the failing behavior, explains the user impact, and suggests a verification check. [Training path](TRAINING-ARCHITECTURE.md#capstone-completion-checklist).
+
 > **40+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

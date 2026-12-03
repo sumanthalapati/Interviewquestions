@@ -1,5 +1,7 @@
 # Mobile System Design - Complete Guide
 
+> **Training checkpoint · Design:** Trace an offline write from local storage through reconnect and explain how conflicting edits are resolved. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Comprehensive guide for designing systems with mobile-specific constraints (offline support, battery, network, storage).
 
 ---

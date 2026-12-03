@@ -1,5 +1,7 @@
 # 🎨 Visual Diagrams — .NET Code Flows & Architecture
 
+> **Training checkpoint · Build:** Redraw one request path, marking where a scope begins, who owns disposal, and where an error returns. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Mermaid diagrams for every major flow. Renders on GitHub, VS Code (Markdown Preview Enhanced), GitLab, and Obsidian.
 
 ---

@@ -1,5 +1,7 @@
 # 🔄 .NET Code Flows & Design Pattern Execution Flows
 
+> **Training checkpoint · Build:** Follow a request to persistence and back. Mark transaction boundaries, cancellation, and error mapping along the way. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Step-by-step execution traces — what actually runs, in what order, and why.
 > Every flow includes an ASCII diagram + annotated C# code walking through each stage.
 

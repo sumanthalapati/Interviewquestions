@@ -1,5 +1,7 @@
 # 🌍 High Level Design (HLD) Interview Questions — Complete Guide
 
+> **Training checkpoint · Design:** Draw the components and data ownership for one design. Compare two viable choices for the bottleneck. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > **65+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

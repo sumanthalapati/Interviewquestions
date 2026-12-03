@@ -1,11 +1,14 @@
 # 🟣 .NET Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Use one .NET topic to predict a code result, run a small example, and explain the behavior before advancing to backend work. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **500+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 
 ## Start Here
 
 - **New to the repository?** Follow [Start Here](START-HERE.md) for role-based paths, a 12-week sequence, capstones, and a repeatable mastery loop.
+- **Working toward software architecture?** Use the [Training Architecture](TRAINING-ARCHITECTURE.md) for prerequisites, lab checkpoints, a worked architecture decision, and capstone completion criteria.
 - **Looking for one subject?** Use the [Guide Index](GUIDE-INDEX.md) to find the smallest relevant guide.
 - **Ready for topic-wise practice?** Use the [Engineering Practice Workbook Index](WORKBOOK-INDEX.md) for .NET, SQL, frontend, systems, AI, inference, and research/math workbooks with answer keys.
 - **Ready to build?** Use [Hands-On Engineering Labs](HANDS-ON-LABS.md) for staged implementation, failure injection, acceptance criteria, and a mastery rubric.

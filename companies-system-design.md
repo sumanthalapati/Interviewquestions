@@ -1,5 +1,7 @@
 # Companies System Design - Real-World Case Studies
 
+> **Training checkpoint · Design:** Choose one case study and redesign its critical path under a different scale or team-size constraint. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Quick reference guide for how major tech companies scaled their systems. Each section includes definitions, Q&A, architecture patterns, pros/cons, and usage guidelines.
 
 ---

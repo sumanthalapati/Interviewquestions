@@ -1,5 +1,7 @@
 # 🔌 API Design Interview Guide
 
+> **Training checkpoint · Build:** Write one endpoint contract with a success response, a validation error, and a clear retry rule. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > REST best practices · Idempotency · Versioning · HATEOAS · OpenAPI · Error standards · Tradeoffs
 
 ---

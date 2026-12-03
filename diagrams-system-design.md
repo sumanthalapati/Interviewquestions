@@ -1,5 +1,7 @@
 # 🎨 Visual Diagrams — System Design
 
+> **Training checkpoint · Design:** Redraw one diagram and narrate both a successful request and a dependency failure. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Sequence diagrams, architecture flows, and decision trees for every major system design.
 
 ---

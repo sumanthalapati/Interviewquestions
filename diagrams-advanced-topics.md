@@ -1,5 +1,7 @@
 # 🎨 Visual Diagrams — Advanced Topics
 
+> **Training checkpoint · Design:** Recreate a diagram from memory and label the component that owns the invariant and the behavior when it fails. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Mermaid diagrams for every advanced concept. Renders on GitHub, VS Code (Markdown Preview Enhanced), GitLab, Obsidian.
 
 ---

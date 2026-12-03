@@ -1,5 +1,7 @@
 # System Design Interview Guide
 
+> **Training checkpoint · Defend:** Complete a timed mock and defend one trade-off using an explicit requirement and a viable alternative. [Training path](TRAINING-ARCHITECTURE.md#capstone-completion-checklist).
+
 Complete framework for acing system design interviews. Covers interview strategies, frameworks, common questions, and preparation tips.
 
 ---

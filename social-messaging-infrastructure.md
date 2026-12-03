@@ -1,5 +1,7 @@
 # Social Platforms, Messaging & Infrastructure
 
+> **Training checkpoint · Design:** Trace a message from send through delivery and reconnect. Explain the ordering guarantee and where duplicate delivery is handled. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Complete guide to designing large-scale social and messaging platforms, plus critical infrastructure components.
 
 ---

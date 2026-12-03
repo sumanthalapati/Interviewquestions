@@ -1,5 +1,7 @@
 # Backend Design Patterns - Interview Guide
 
+> **Training checkpoint · Design:** Refactor one coupled use case, compare the before and after dependencies, and explain when the pattern would be unnecessary. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > A practical, beginner-friendly guide to backend patterns using C# and ASP.NET Core. Every topic is self-contained: **mental model → problem solved → before code → after code → deep walkthrough → trade-offs → practice exercise**.
 
 **Related guides:** [Dependency Injection](dependency-injection.md) explains how these implementations are composed. [Distributed Systems Patterns](distributed-systems-patterns.md) covers patterns used after work crosses process or service boundaries.

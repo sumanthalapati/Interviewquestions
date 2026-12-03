@@ -1,5 +1,7 @@
 # 🔬 Advanced Topics — What Makes Recruiters Pause Mid-Scroll
 
+> **Training checkpoint · Design:** Pick one scaling pattern, name the bottleneck that justifies it, and describe what you would measure before adopting it. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Redis internals · Kafka partitioning · CAP theorem · Consistent hashing · Bloom filters · WebSockets · Event sourcing · CQRS
 > Every topic: how it works + when to use it + tradeoffs.
 

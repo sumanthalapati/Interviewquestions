@@ -1,5 +1,7 @@
 # 🗃️ Entity Framework Core Interview Questions — Complete Guide
 
+> **Training checkpoint · Build:** Run one query against representative data, inspect the generated SQL, and explain where tracking or query shape affects the result. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Focused questions and comparisons with definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

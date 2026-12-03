@@ -1,5 +1,7 @@
 # 🔐 Security Interview Guide
 
+> **Training checkpoint · Operate:** Name who may access one resource and verify that a signed-in user without permission is denied. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Authentication · JWT attacks · CSRF · XSS · SQL Injection · Password hashing · TLS · API security · Secret management
 > Every topic: attack vector → exploit → mitigation with .NET code.
 

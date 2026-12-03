@@ -1,5 +1,7 @@
 # 🏗️ System Design Extended — Elite Interview Guide
 
+> **Training checkpoint · Design:** Take one design through a change in load or availability requirements and describe the first design change you would make. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Full system designs + production engineering patterns.
 > Every design includes: Requirements → Capacity → API → Data Model → Architecture → Tradeoffs.
 

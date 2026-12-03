@@ -1,5 +1,7 @@
 # System Design Whitepapers - Deep Dive
 
+> **Training checkpoint · Design:** Summarize one paper's assumptions, explain the guarantee it provides, and identify a workload where the design would fit poorly. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 In-depth analysis of three foundational distributed systems whitepapers that influenced industry architecture. Based on published research from Amazon, Google, and Meta.
 
 ---

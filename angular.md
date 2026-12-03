@@ -1,5 +1,7 @@
 # 🅰️ Angular Interview Questions — Complete Guide
 
+> **Training checkpoint · Build:** Implement one routed feature and show its loading, empty, success, and error states. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **100+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

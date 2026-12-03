@@ -1,5 +1,7 @@
 # 🏗️ OOP Concepts & Design Patterns — Complete Interview Guide
 
+> **Training checkpoint · Foundations:** Solve one design problem directly, refactor it with a pattern, and explain what changed for callers and tests. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **100+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 

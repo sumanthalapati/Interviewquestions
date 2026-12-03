@@ -1,5 +1,7 @@
 # Frontend Engineering Practice Workbook
 
+> **Training checkpoint · Build:** Complete a UI exercise and demonstrate behavior after a reload, a failed request, or keyboard-only navigation as appropriate. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 This workbook turns the repository's frontend guides into deliberate practice. It is organized by engineering topic rather than framework trivia. Every module asks you to explain the browser/runtime model, diagnose a weak implementation, write a safer design, and prove the result with tests or production evidence.
 
 Use it with [HTML & CSS](html-css.md), [JavaScript](javascript.md), [TypeScript](typescript.md), [Angular](angular.md), [RxJS](rxjs.md), and [NgRx](ngrx.md). Attempt each question without notes, then compare your reasoning with the answer key. The goal is to make a decision and defend it, not memorize an API name.
@@ -660,6 +662,58 @@ The API still validates permissions, invariants, uniqueness, and idempotency. A 
 ### Build/debug task
 
 Create a typed registration flow with sync and cancellable async validation, server conflict mapping, duplicate-submit protection, unsaved-change guard, correlation ID, and stable success navigation. Write tests that reorder availability and submission responses and prove server authorization is never inferred from the guard.
+
+---
+
+### Interview drill: Make Angular filters survive reload and Back
+
+**Question:** Where should a shareable product search keep its active filters?
+
+**Answer:** Put the committed filters in the URL and derive results from the router's query parameters. Keep transient state, such as a draft input, loading indicator, or an error message, in the component.
+
+**Before this concept:** The component reads the URL once and updates its own local field on submit. The input appears to work, but reloading loses the new filter and Back cannot restore the previous result.
+
+❌ **Wrong/before example:** Assume `route` is an injected `ActivatedRoute`, and `api.search(term)` returns an observable from Angular `HttpClient`.
+
+```typescript
+term = this.route.snapshot.queryParamMap.get('q') ?? '';
+results$ = this.api.search(this.term);
+
+applyFilter(value: string) {
+  this.term = value.trim();
+  this.results$ = this.api.search(this.term);
+}
+```
+
+✅ **After/correct example:** Use the same `route` and `api` dependencies, plus an injected `Router`. The template subscribes once to `state$` with the async pipe and renders the loading, ready, or error state.
+
+```typescript
+readonly state$ = this.route.queryParamMap.pipe(
+  map(params => (params.get('q') ?? '').trim()),
+  distinctUntilChanged(),
+  switchMap(term => this.api.search(term).pipe(
+    map(items => ({ status: 'ready' as const, term, items })),
+    startWith({ status: 'loading' as const, term }),
+    catchError(() => of({ status: 'error' as const, term }))
+  ))
+);
+
+applyFilter(value: string) {
+  return this.router.navigate([], {
+    relativeTo: this.route,
+    queryParams: { q: value.trim() || null },
+    queryParamsHandling: 'merge',
+  });
+}
+```
+
+Import `map`, `distinctUntilChanged`, `switchMap`, `startWith`, `catchError`, and `of` from `rxjs` in the component file.
+
+**How it works now:** Open `/products?q=pen`, submit `book`, then press Back. Navigation updates the URL, the router emits the active term, and the search follows `pen → book → pen`. `switchMap` unsubscribes the old search when a new term arrives, so a late response cannot replace the current results. Handling the error inside the inner observable allows later URL changes to recover the view. See [Angular route state](https://angular.dev/guide/routing/read-route-state).
+
+**Production checks:** Pass only shareable filters in URLs. Search terms can show up in history and logs, so exclude sensitive values. If the list has page state, reset it when filters change. Commit on submit for meaningful Back steps. For live typing, consider debouncing and replacing transient history entries.
+
+**Try it:** Delay the `pen` response and submit `book` while it is pending. Verify that `pen` cannot overwrite the results for `book`. Then simulate a failed `book` request, press Back, and verify that `pen` can still load. Check that directly opening the bookmarked `book` URL restores the committed filter.
 
 ---
 

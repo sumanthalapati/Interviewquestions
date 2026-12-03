@@ -1,5 +1,7 @@
 # System Design Technologies & Fundamentals
 
+> **Training checkpoint · Design:** Compare two technologies against one requirement and state what evidence would justify switching. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 Quick reference for core technologies and patterns. Each includes definition, Q&A, when to use, pros/cons, and right vs wrong usage.
 
 ---

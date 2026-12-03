@@ -1,5 +1,7 @@
 # AI System Design & Engineering
 
+> **Training checkpoint · Specialize:** Sketch the serving and evaluation flows for one AI feature and name the quality, latency, and cost limits that drive the design. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 > Comprehensive guide for senior engineers designing AI-powered systems: LLMs, RAG pipelines, agentic architectures, multi-agent systems, and foundational distributed systems papers.
 
 ## Table of Contents

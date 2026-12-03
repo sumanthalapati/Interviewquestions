@@ -1,5 +1,7 @@
 # AI Mathematics & Research Practice Workbook
 
+> **Training checkpoint · Specialize:** Derive one result, reproduce it in code, and explain any difference between your result and the expected output. [Training path](TRAINING-ARCHITECTURE.md#choose-a-track-after-the-foundations).
+
 This workbook turns the public topic lists in Fanout's [AI Research roadmap](https://fanout.sh/roadmaps/ai-research?track=ai) and [ML mathematics roadmap](https://www.fanout.sh/blog/ml-math-roadmap-for-engineers-without-a-math-degree) into original worked questions, answer keys, calculations, and implementation exercises. It does not reproduce paid lesson content.
 
 Use paper, code, and diagrams. For each problem:

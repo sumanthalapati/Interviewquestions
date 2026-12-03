@@ -1,5 +1,7 @@
 # ASP.NET Core Advanced Topics
 
+> **Training checkpoint · Operate:** Trace one advanced ASP.NET Core feature under load or dependency failure and record how you would detect a problem. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 Complete guide to advanced patterns and technologies: Entity Framework Core, SignalR real-time, task scheduling, observability, and deployment.
 
 ---

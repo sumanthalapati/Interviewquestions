@@ -1,5 +1,7 @@
 # .NET and Backend Engineering Practice Workbook
 
+> **Training checkpoint · Build:** Complete one module closed-book and save a test proving the corrected code handles the failure in the before example. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 This workbook turns the repository's C#, .NET, ASP.NET Core, Entity Framework, API, pattern, testing, and production material into deliberate practice. It is not a collection of one-line interview definitions. Every module asks you to predict behavior, repair a weak design, explain a trade-off, and produce evidence that the result works.
 
 Use these source guides while checking your answers: [C#/.NET Core](readme.md), [ASP.NET Core Fundamentals](aspnet-core-fundamentals.md), [ASP.NET Core Advanced](aspnet-core-advanced.md), [ASP.NET Core API Design](aspnet-core-api-design.md), [ASP.NET MVC](aspnet-mvc.md), [Entity Framework](entity-framework.md), [Dependency Injection](dependency-injection.md), [Backend Design Patterns](backend-design-patterns.md), [Distributed Systems Patterns](distributed-systems-patterns.md), and [Unit Testing](unit-testing.md).
@@ -520,6 +522,62 @@ public sealed class EfOrderQueries(AppDbContext db) : IOrderQueries
 ### Build/debug task
 
 Create a minimal API with validated options, scoped EF access, authentication/authorization, global problem-details handling, rate limiting, tracing, readiness/liveness endpoints, and a background worker with explicit scopes. Write integration tests that prove middleware ordering and lifetime validation.
+
+---
+
+### Interview drill: Catch invalid configuration before serving requests
+
+**Question:** Why did an ASP.NET Core deployment look healthy until the first report request failed?
+
+**Answer:** The process could start without reading the setting required by the report feature. Binding settings to a type makes them easier to use, but you still need validation and a defined time to run it.
+
+**What problem does it solve?** The deployment must reject a missing or out-of-range limit before the new instance takes traffic. This example uses a minimum of 1 and a maximum of 500 rows, a policy chosen for the exercise.
+
+❌ **Wrong/before example:** The conversion and range check happen on the request path.
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet("/report-limit", (IConfiguration config) =>
+{
+    var limit = int.Parse(config["Reports:MaxRows"] ?? "");
+    if (limit is < 1 or > 500)
+        throw new InvalidOperationException("Invalid report limit.");
+    return Results.Ok(new { maxRows = limit });
+});
+
+app.Run();
+```
+
+✅ **After/correct example:** Validate the same requirement as the host starts. This sample endpoint shows the effective non-secret limit.
+
+```csharp
+using Microsoft.Extensions.Options;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddOptions<ReportOptions>()
+    .Bind(builder.Configuration.GetSection("Reports"))
+    .Validate(settings => settings.MaxRows is >= 1 and <= 500,
+        "Reports:MaxRows must be between 1 and 500.")
+    .ValidateOnStart();
+
+var app = builder.Build();
+app.MapGet("/report-limit", (IOptions<ReportOptions> options) =>
+    Results.Ok(new { maxRows = options.Value.MaxRows }));
+app.Run();
+
+public sealed class ReportOptions
+{
+    public int MaxRows { get; set; }
+}
+```
+
+**How it works now:** An absent key leaves `MaxRows` at zero, so validation fails. A malformed value fails during binding. Both problems are surfaced during host startup. A valid configuration such as `Reports:MaxRows = 100` lets the host start and the endpoint return `{"maxRows":100}`. This example uses `IOptions<T>` for a value fixed for the running process. See the [.NET options pattern](https://learn.microsoft.com/en-us/dotnet/core/extensions/options).
+
+**Production checks:** Test the configuration as deployed, including environment overrides such as `Reports__MaxRows`. A valid number proves neither that the database is reachable nor that a real report meets its latency target. Keep dependency checks separate and let the deployment health gate keep a failing revision out of traffic.
+
+**Try it:** In a scratch ASP.NET Core web project, set the key to `0`, `501`, `abc`, and `100`, then remove the key. Record which cases fail before requests are accepted. For `100`, call the endpoint and assert the JSON value.
 
 ---
 

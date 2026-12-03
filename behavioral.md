@@ -1,5 +1,7 @@
 # 🎯 Behavioral & Leadership Interview Guide
 
+> **Training checkpoint · Defend:** Turn one real engineering decision into a STAR story with a concrete outcome and a lesson learned. [Training path](TRAINING-ARCHITECTURE.md#capstone-completion-checklist).
+
 > STAR-format answers for every scenario. Every answer framework includes: what interviewers are really testing + red flags to avoid + sample answer structure.
 
 ---

@@ -1,5 +1,7 @@
 # 🗄️ SQL Server Interview Questions — Complete Guide
 
+> **Training checkpoint · Foundations:** Predict which rows survive a join and how they are counted. Verify the result with sample rows and explain any difference. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 A comprehensive reference covering 100 T-SQL interview questions across 10 topics, each with conceptual explanations and side-by-side bad/good SQL examples.
 
 ---
@@ -860,6 +862,108 @@ WHERE od.ProductID IS NULL;
 ```
 
 ---
+
+### Q20a. What changes when a right-table filter moves from ON to WHERE in a LEFT JOIN?
+
+**Answer:** `ON` decides which right-side rows qualify as matches. If none qualify, a `LEFT JOIN` still emits the employee with `NULL` for the department columns. `WHERE` filters the resulting rows. The comparison `NULL = 'HR'` evaluates to `UNKNOWN`, and `WHERE` keeps only `TRUE`.
+
+**What problem does it solve?** Suppose a report must list every employee and show the department name only for HR employees. Use these rows for both questions. Run the setup and the queries you want to compare in the same SSMS batch.
+
+```sql
+DECLARE @Employees TABLE (
+    EmployeeId int PRIMARY KEY,
+    EmployeeName varchar(50) NOT NULL,
+    DepartmentId int NULL
+);
+DECLARE @Departments TABLE (
+    DepartmentId int PRIMARY KEY,
+    DepartmentName varchar(50) NOT NULL
+);
+DECLARE @EmployeeProjects TABLE (
+    EmployeeId int NOT NULL,
+    ProjectId int NOT NULL,
+    PRIMARY KEY (EmployeeId, ProjectId)
+);
+
+INSERT INTO @Departments VALUES (10, 'HR'), (20, 'Engineering');
+INSERT INTO @Employees VALUES (1, 'Asha', 10), (2, 'Ben', 20), (3, 'Chitra', NULL);
+INSERT INTO @EmployeeProjects VALUES (1, 101), (1, 102), (2, 103);
+```
+
+❌ **Before: filters employees out of the roster.**
+
+```sql
+SELECT e.EmployeeName, d.DepartmentName
+FROM @Employees AS e
+LEFT JOIN @Departments AS d
+    ON e.DepartmentId = d.DepartmentId
+WHERE d.DepartmentName = 'HR'
+ORDER BY e.EmployeeId;
+```
+
+✅ **After: filters department matches and keeps every employee.**
+
+```sql
+SELECT e.EmployeeName, d.DepartmentName
+FROM @Employees AS e
+LEFT JOIN @Departments AS d
+    ON e.DepartmentId = d.DepartmentId
+    AND d.DepartmentName = 'HR'
+ORDER BY e.EmployeeId;
+```
+
+| Employee | Filter in `WHERE` | Filter in `ON` |
+| --- | --- | --- |
+| Asha | `HR` | `HR` |
+| Ben | Row absent | `NULL` |
+| Chitra | Row absent | `NULL` |
+
+**How it works now:** Ben has a department, but it fails the HR test in `ON`, so he receives a null-extended row. Chitra has no department match and also receives a null-extended row. With the filter in `WHERE`, Ben's `Engineering` value makes the predicate false and Chitra's `NULL` makes it unknown. Both are removed.
+
+**Interview follow-up:** If the requirement is to return only HR employees, an `INNER JOIN` with the HR predicate expresses that directly. Adding `OR d.DepartmentId IS NULL` to the original `WHERE` keeps Chitra but still drops Ben because his Engineering row matched the join.
+
+---
+
+### Q20b. Why can COUNT(*) return one project for an employee who has none?
+
+**Answer:** `COUNT(*)` counts every row in the joined group. An employee with no matching assignment still has one joined row with `NULL` in the project columns. `COUNT(p.EmployeeId)` counts only non-null values from the child table, so that row contributes zero.
+
+**What problem does it solve?** Show one row per employee with their actual project count, including zero. Use the same setup from Q20a.
+
+❌ **Before: counts the preserved employee row as a project.**
+
+```sql
+SELECT e.EmployeeName, COUNT(*) AS ProjectCount
+FROM @Employees AS e
+LEFT JOIN @EmployeeProjects AS p
+    ON e.EmployeeId = p.EmployeeId
+GROUP BY e.EmployeeId, e.EmployeeName
+ORDER BY e.EmployeeId;
+```
+
+✅ **After: counts matched assignment rows.**
+
+```sql
+SELECT e.EmployeeName, COUNT(p.EmployeeId) AS ProjectCount
+FROM @Employees AS e
+LEFT JOIN @EmployeeProjects AS p
+    ON e.EmployeeId = p.EmployeeId
+GROUP BY e.EmployeeId, e.EmployeeName
+ORDER BY e.EmployeeId;
+```
+
+| Employee | `COUNT(*)` | `COUNT(p.EmployeeId)` |
+| --- | ---: | ---: |
+| Asha | 2 | 2 |
+| Ben | 1 | 1 |
+| Chitra | 1 | 0 |
+
+**How it works now:** `p.EmployeeId` has a value on every actual assignment row and is `NULL` on Chitra's preserved row. `COUNT(e.EmployeeId)` would still return one for Chitra because her ID comes from the preserved side. Grouping by employee ID as well as name keeps two employees with the same name in separate groups.
+
+**Interview follow-up:** A nullable child column such as `CompletedAt` counts only assignments with that value present. A later one-to-many join can also multiply project rows. If Asha's two projects each have three task rows, the joined count becomes six. Aggregate at employee/project grain first, or count distinct project IDs when that matches the business definition.
+
+---
+
 ## 3. Indexes & Query Performance
 
 > 📚 Reference: https://learn.microsoft.com/en-us/sql/relational-databases/indexes/indexes

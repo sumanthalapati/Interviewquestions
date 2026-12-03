@@ -1,5 +1,7 @@
 # 🎨 Visual Diagrams — Cloud, DevOps, Security & LLD
 
+> **Training checkpoint · Operate:** Redraw one flow and explain when traffic stops, where the failure appears, and how recovery is confirmed. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > Sequence diagrams, class diagrams, state machines, and architecture flows.
 > Renders on GitHub, VS Code (Markdown Preview Enhanced), GitLab, Obsidian.
 

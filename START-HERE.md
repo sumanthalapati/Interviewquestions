@@ -1,6 +1,10 @@
 # Start Here — From Reading to Engineering Mastery
 
+> **Training checkpoint · Navigate:** Choose a role-based path and write down the first deliverable you can verify before following the weekly sequence. [Training path](TRAINING-ARCHITECTURE.md).
+
 This repository is a full-stack software engineering curriculum, not a list to memorize. Use it to build a mental model, write working code, explain trade-offs, and diagnose failures.
+
+Use the [Training Architecture](TRAINING-ARCHITECTURE.md) to see how the stages fit together, follow the software architect track, and check whether your capstone is ready to defend.
 
 ## Choose Your Path
 
@@ -20,6 +24,19 @@ This repository is a full-stack software engineering curriculum, not a list to m
 The [Guide Index](GUIDE-INDEX.md) describes every file and helps you find a specific topic. Use the [Engineering Practice Workbook Index](WORKBOOK-INDEX.md) when you want topic-wise questions, detailed answer keys, wrong/correct code, failure checks, and build tasks for every major domain.
 
 When you are ready to move from reading to implementation, use [Hands-On Engineering Labs](HANDS-ON-LABS.md). Each lab begins with a weak design, defines an invariant and fault model, and ends with observable acceptance criteria.
+
+## Topic-by-Topic Learning Paths
+
+These sequences use the same navigation idea as roadmap.sh: each step opens a lesson or practice task. Open a step when you can explain the previous one without notes. Use the checkpoint to decide whether to move on or revisit a topic.
+
+| Path | Follow in order | Checkpoint |
+|---|---|---|
+| SQL Server | [Model tables and constraints](sql-data-workbook.md#1-relational-modeling-normalization-constraints-and-ownership) → [Trace joins and counts](sql-server.md#2-joins) → [Reconcile imported rows](sql-data-workbook.md#interview-drill-detect-missing-duplicate-rows-after-an-import) → [Read plans and tune indexes](sql-data-workbook.md#5-indexes-sargability-plans-and-statistics) → [Test concurrent writes](sql-data-workbook.md#6-transactions-isolation-locking-deadlocks-and-row-versioning) | Prove that a report includes employees with zero projects and catches a missing duplicate in staging. |
+| ASP.NET Core | [Learn C# types and boundaries](dotnet-backend-workbook.md#module-1-c-types-nullability-records-exceptions-and-language-semantics) → [Trace middleware and DI](dotnet-backend-workbook.md#module-5-aspnet-core-pipeline-configuration-and-dependency-injection) → [Validate configuration at startup](dotnet-backend-workbook.md#interview-drill-catch-invalid-configuration-before-serving-requests) → [Design API contracts](aspnet-core-api-design.md) → [Test EF Core data access](dotnet-backend-workbook.md#module-7-entity-framework-core-and-data-access) | Boot the same API with valid and invalid config and show which instance can serve the first request. |
+| Angular frontend | [Practice HTML and accessibility](frontend-engineering-workbook.md#1-html-semantics-and-accessibility) → [Model API data in TypeScript](frontend-engineering-workbook.md#5-typescript-modeling-generics-narrowing-and-api-boundaries) → [Learn Angular composition and DI](frontend-engineering-workbook.md#6-angular-architecture-templates-di-lifecycle-and-signals) → [Build URL-driven filters](frontend-engineering-workbook.md#interview-drill-make-angular-filters-survive-reload-and-back) → [Test RxJS cancellation](frontend-engineering-workbook.md#8-rxjs-streams-flattening-cancellation-errors-and-sharing) | Share a search URL, reload, and use Back while the server responds slowly. Verify that the list always matches the active filter. |
+| System design | [Estimate scale](systems-engineering-workbook.md#4-system-design-method-requirements-and-capacity) → [Define the API contract](systems-engineering-workbook.md#5-api-contracts-protocols-compatibility-and-pagination) → [Revalidate a catalog with ETags](systems-engineering-workbook.md#interview-drill-revalidate-an-http-response-with-etags) → [Choose caching and storage](systems-engineering-workbook.md#6-caching-cdns-load-balancing-and-traffic-management) → [Handle timeouts and backpressure](systems-engineering-workbook.md#9-timeouts-retries-backpressure-and-resilience) | Trace a catalog read when the data is unchanged, when it changes, and when the backend is slow. |
+
+Topic references: [SQL](https://roadmap.sh/sql), [ASP.NET Core](https://roadmap.sh/aspnet-core), [Angular](https://roadmap.sh/angular), and [System Design](https://roadmap.sh/system-design). The code, questions, and checkpoints above use this repository's examples.
 
 ## The Mastery Loop
 

@@ -1,5 +1,7 @@
 # Hands-On Engineering Labs
 
+> **Training checkpoint · Operate:** Finish one lab by saving the acceptance checks and a trace, log, or test that explains how the system recovered. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 Use these labs to turn the repository's explanations into working engineering judgment. Each lab connects related guides, begins with a deliberately weak design, names the invariant, introduces failure cases, and ends with observable acceptance criteria.
 
 The practice method is informed by Fanout’s advice to define the invariant and fault model first, build in stages, make failures observable, and finish with an engineering note. See [System design labs for distributed systems](https://www.fanout.sh/blog/system-design-labs-for-distributed-systems-engineers) and the [Fanout System Design roadmap](https://fanout.sh/roadmaps/system-design).

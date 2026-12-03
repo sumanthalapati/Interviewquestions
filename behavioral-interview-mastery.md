@@ -1,5 +1,7 @@
 # Behavioral Interview Mastery
 
+> **Training checkpoint · Defend:** Answer one timed prompt using evidence from a project decision, failure, or result. Prepare for a follow-up about your own contribution. [Training path](TRAINING-ARCHITECTURE.md#capstone-completion-checklist).
+
 Complete guide to acing behavioral interviews. Includes 30+ questions, detailed STAR responses, strategies, and company-specific preparation.
 
 ---

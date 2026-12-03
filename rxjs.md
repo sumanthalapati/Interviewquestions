@@ -1,5 +1,7 @@
 # 🔵 RxJS Interview Questions — Complete Guide
 
+> **Training checkpoint · Build:** Use a delayed response to prove that a canceled search cannot overwrite results for a newer query. [Training path](TRAINING-ARCHITECTURE.md#how-the-training-fits-together).
+
 > **100+ questions** grouped by concept · With definitions, ✅ good examples, ❌ bad examples & 📚 reference links.
 > Use `Ctrl+F` / `Cmd+F` to jump to any topic.
 
