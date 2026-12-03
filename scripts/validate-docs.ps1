@@ -110,6 +110,7 @@ $markdownFiles = Get-ChildItem -LiteralPath $rootPath -Recurse -File -Filter '*.
 
 $contentByPath = @{}
 $anchorsByPath = @{}
+$linksByPath = @{}
 
 foreach ($file in $markdownFiles) {
     $content = [System.IO.File]::ReadAllText($file.FullName)
@@ -171,6 +172,7 @@ foreach ($file in $markdownFiles) {
 
 foreach ($file in $markdownFiles) {
     $sourceName = Get-RelativeName $file.FullName
+    $linksByPath[$file.FullName] = [System.Collections.Generic.List[string]]::new()
     $content = Remove-FencedCode $contentByPath[$file.FullName]
     $matches = [regex]::Matches($content, '(?<!!)\[[^\]]*\]\(([^)]+)\)')
 
@@ -200,6 +202,10 @@ foreach ($file in $markdownFiles) {
             continue
         }
 
+        if ($contentByPath.ContainsKey($targetPath)) {
+            $linksByPath[$file.FullName].Add($targetPath)
+        }
+
         if (-not [string]::IsNullOrWhiteSpace($fragment) -and
             [System.IO.Path]::GetExtension($targetPath) -ieq '.md') {
             if (-not $anchorsByPath.ContainsKey($targetPath)) {
@@ -214,22 +220,26 @@ foreach ($file in $markdownFiles) {
     }
 }
 
-# Keep the repository navigable as new top-level guides are added. Every root
-# Markdown document, except the index itself, must be discoverable from it.
-$guideIndexPath = Join-Path $rootPath 'GUIDE-INDEX.md'
-if (-not (Test-Path -LiteralPath $guideIndexPath -PathType Leaf)) {
-    $errors.Add("GUIDE-INDEX.md is missing")
+# Follow local links from the entry point so nested lessons must be discoverable too.
+$readmePath = Join-Path $rootPath 'README.md'
+if (-not $contentByPath.ContainsKey($readmePath)) {
+    $errors.Add('README.md is missing')
 }
 else {
-    $guideIndexContent = Remove-FencedCode ([System.IO.File]::ReadAllText($guideIndexPath))
-    $topLevelGuides = Get-ChildItem -LiteralPath $rootPath -File -Filter '*.md' |
-        Where-Object { $_.Name -ine 'GUIDE-INDEX.md' }
+    $visited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    $pending = [System.Collections.Generic.Queue[string]]::new()
+    $pending.Enqueue($readmePath)
+    while ($pending.Count -gt 0) {
+        $current = $pending.Dequeue()
+        if (-not $visited.Add($current)) { continue }
+        foreach ($target in $linksByPath[$current]) {
+            if (-not $visited.Contains($target)) { $pending.Enqueue($target) }
+        }
+    }
 
-    foreach ($guide in $topLevelGuides) {
-        $escapedName = [regex]::Escape($guide.Name)
-        $linkPattern = "(?i)\((?:\./)?$escapedName(?:#[^)]+)?\)"
-        if ($guideIndexContent -notmatch $linkPattern) {
-            $errors.Add("GUIDE-INDEX.md: top-level guide '$($guide.Name)' is not indexed")
+    foreach ($file in $markdownFiles) {
+        if (-not $visited.Contains($file.FullName)) {
+            $errors.Add("README.md: '$(Get-RelativeName $file.FullName)' is not reachable through local links")
         }
     }
 }
