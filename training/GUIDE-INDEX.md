@@ -87,6 +87,7 @@ Start with [Start Here](START-HERE.md) if you want a complete study sequence.
 | [Security Production Scenarios](../production/security-production-scenarios.md) | Advanced | Security patterns, incidents, deployments, monitoring, and recovery |
 | [Cloud and DevOps](../production/cloud-devops.md) | Applied → Advanced | Cloud architecture, containers, CI/CD, infrastructure, and operations |
 | [Azure DevOps](../production/azure-devops.md) | Foundation → Advanced | Azure services, pipelines, deployment, governance, and troubleshooting |
+| [Pipelines and Deployment Practice](../production/pipelines-deployment/README.md) | Applied | Build and verify a .NET release artifact, make a canary decision, and rehearse rollback |
 
 ## AI Engineering
 

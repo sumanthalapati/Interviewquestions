@@ -12,7 +12,7 @@ Start with the [study plan](training/START-HERE.md), browse the [full guide inde
 | `sql-server/` | [SQL Server library](sql-server/README.md), [lessons by topic](sql-server/guide-index.md), and [SQL practice](sql-server/workbook-index.md) |
 | `frontend/` | [Frontend workbook](frontend/frontend-engineering-workbook.md) and [Angular guide](frontend/angular.md) |
 | `system-design/` | [Design fundamentals](system-design/system-design-fundamentals-extended.md) and [systems workbook](system-design/systems-engineering-workbook.md) |
-| `production/` | [Production scenarios](production/production-scenarios.md), [security](production/security.md), and [cloud and DevOps](production/cloud-devops.md) |
+| `production/` | [Production scenarios](production/production-scenarios.md), [pipelines and deployment](production/pipelines-deployment/README.md), [security](production/security.md), and [cloud and DevOps](production/cloud-devops.md) |
 | `ai/` | [AI engineering](ai/ai-engineering-design.md), [inference](ai/inference-engineering.md), and [AI math and research practice](ai/ai-math-research-workbook.md) |
 | `interviews/` | [Company-specific prep](interviews/company-specific-interview-guides.md), [behavioral practice](interviews/behavioral-interview-mastery.md), and [system design interview method](interviews/system-design-interview-guide.md) |
 

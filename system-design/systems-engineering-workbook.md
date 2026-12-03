@@ -851,6 +851,8 @@ Containerize an API, deploy locally to Kubernetes with probes, resources, HPA in
 
 **Study first:** [Azure DevOps](../production/azure-devops.md), [Cloud & DevOps](../production/cloud-devops.md), and [Testing](../dotnet/unit-testing.md).
 
+For a concrete build-and-verify pipeline and a worked rollback decision, use [Pipelines and Deployment Practice](../production/pipelines-deployment/README.md).
+
 ### Concept map
 
 CI proves a change is buildable, testable, reviewable, and traceable. CD promotes one immutable artifact through environments with policy, security, migration, observability, and rollback. Deployment is a risk-control workflow, not a script that copies files.

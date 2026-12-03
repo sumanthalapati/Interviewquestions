@@ -79,7 +79,7 @@ Adjust the pace, but preserve the dependency order.
 | 8 | System-design foundations | [Fundamentals](../system-design/system-design-fundamentals-extended.md), [Interview Framework](../interviews/system-design-interview-guide.md) | Capacity estimate and architecture sketch |
 | 9 | Distributed systems | [Distributed Patterns](../system-design/distributed-systems-patterns.md), [Advanced Topics](../system-design/advanced-topics.md) | Failure-mode table for one workflow |
 | 10 | Security and production | [Security](../production/security.md), [Production Scenarios](../production/production-scenarios.md) | Threat model, dashboards, and alerts |
-| 11 | Cloud and delivery | [Cloud & DevOps](../production/cloud-devops.md), [Azure DevOps](../production/azure-devops.md) | Safe deployment and rollback plan |
+| 11 | Cloud and delivery | [Cloud & DevOps](../production/cloud-devops.md), [Pipelines and Deployment Practice](../production/pipelines-deployment/README.md), [Azure DevOps](../production/azure-devops.md) | Verified release package and rehearsed rollout and rollback plan |
 | 12 | Mock interviews | [Company Guides](../interviews/company-specific-interview-guides.md), [Behavioral Mastery](../interviews/behavioral-interview-mastery.md) | Two timed mocks and a gap report |
 
 ## Three Capstones
